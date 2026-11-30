@@ -1,12 +1,17 @@
 # The Seals' outside checks (report only; nothing here changes servers, code or the website).
 #   Seal Harbor  hourly: camocoin.org DNS / certificate / pages, seed nodes reachable  -> seals branch: harbor.json
-#   Seal Vault   daily:  release key, download links, signed release files              -> seals branch: vault.json
+#   Seal Vault   daily (23 h after its last report): release key, download links, signed release files              -> seals branch: vault.json
 # Scripts: contrib/camo/tools/seal_harbor.py and seal_vault.py in the camo repository (main).
 # Seal Command reads these reports with the seed feeds (seed1.json, seed2.json on main).
 name: Seals (Harbor, Vault)
 on:
   schedule:
     - cron: '23 * * * *'
+  # Backup clock: GitHub's schedule can lag or skip runs, and the seeds push their feeds every 30 minutes anyway.
+  # Runs started this way skip themselves if Seal Harbor reported less than 50 minutes ago.
+  push:
+    branches: [main]
+    paths: ['seed1.json', 'seed2.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -34,18 +39,31 @@ jobs:
         with:
           ref: seals
           path: out
+      - name: Due?
+        id: due
+        run: |
+          last=$(jq -r '.updated // 0' out/harbor.json 2>/dev/null || echo 0)
+          if [ "${{ github.event_name }}" = "push" ] && [ $(( $(date +%s) - last )) -lt 3000 ]; then
+            echo "run=no" >> "$GITHUB_OUTPUT"; echo "Seal Harbor reported $(( ($(date +%s) - last) / 60 )) min ago: skip"
+          else
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
       - name: Seal Harbor
+        if: steps.due.outputs.run == 'yes'
         run: |
           args=""; for s in $SEEDS; do args="$args --seed $s"; done
           python3 camo/contrib/camo/tools/seal_harbor.py --out out/harbor.json --state out/harbor-state.json $args
-      - name: Seal Vault (daily at 06 UTC, or when started by hand)
+      - name: Seal Vault (daily, or when started by hand)
+        if: steps.due.outputs.run == 'yes'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ "$(date -u +%H)" = "06" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ ! -f out/vault.json ]; then
+          vlast=$(jq -r '.updated // 0' out/vault.json 2>/dev/null || echo 0)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $(( $(date +%s) - vlast )) -gt 82800 ]; then
             python3 camo/contrib/camo/tools/seal_vault.py --out out/vault.json
           fi
       - name: Publish reports
+        if: steps.due.outputs.run == 'yes'
         run: |
           cd out
           git config user.name "Seals (Harbor, Vault)"
