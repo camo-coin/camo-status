@@ -1,0 +1,24 @@
+{
+ "feed": "camo-seal-vault/1",
+ "status": "OK",
+ "updated": 1796016851,
+ "updated_utc": "2026-11-30T05:34:11Z",
+ "problems": [],
+ "checks": [
+  {
+   "level": "OK",
+   "check": "key",
+   "message": "published release key is 5F1A 8350 C748 BC43 AD19 2472 AF13 7B28 E11A 0857"
+  },
+  {
+   "level": "OK",
+   "check": "release",
+   "message": "camo: no release published yet"
+  },
+  {
+   "level": "OK",
+   "check": "release",
+   "message": "ghillie: no release published yet"
+  }
+ ]
+}

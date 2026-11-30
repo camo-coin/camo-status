@@ -1,0 +1,29 @@
+{
+ "feed": "camo-seal-harbor/1",
+ "status": "OK",
+ "updated": 1796016849,
+ "updated_utc": "2026-11-30T05:34:09Z",
+ "problems": [],
+ "checks": [
+  {
+   "level": "OK",
+   "check": "dns",
+   "message": "camocoin.org -> GitHub Pages (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153)"
+  },
+  {
+   "level": "OK",
+   "check": "nameservers",
+   "message": "name servers curitiba.ns.porkbun.com., fortaleza.ns.porkbun.com., maceio.ns.porkbun.com., salvador.ns.porkbun.com."
+  },
+  {
+   "level": "OK",
+   "check": "certificate",
+   "message": "HTTPS certificate valid for 71 more days"
+  },
+  {
+   "level": "OK",
+   "check": "seeds",
+   "message": "seed nodes reachable (2)"
+  }
+ ]
+}
