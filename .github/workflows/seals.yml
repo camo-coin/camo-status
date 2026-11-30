@@ -1,0 +1,56 @@
+# The Seals' outside checks (report only; nothing here changes servers, code or the website).
+#   Seal Harbor  hourly: camocoin.org DNS / certificate / pages, seed nodes reachable  -> seals branch: harbor.json
+#   Seal Vault   daily:  release key, download links, signed release files              -> seals branch: vault.json
+# Scripts: contrib/camo/tools/seal_harbor.py and seal_vault.py in the camo repository (main).
+# Seal Command reads these reports with the seed feeds (seed1.json, seed2.json on main).
+name: Seals (Harbor, Vault)
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: seals
+  cancel-in-progress: false
+env:
+  # Seed P2P endpoints Seal Harbor tests (stagenet now; mainnet port 19740 from Dec 14).
+  SEEDS: '34.171.218.2:39740 3.134.132.214:39740'
+jobs:
+  seals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Seal scripts (camo repository, main)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: thedifference7717-sys/camo
+          ref: main
+          path: camo
+          sparse-checkout: contrib/camo/tools
+          persist-credentials: false
+      - name: Reports (seals branch)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: seals
+          path: out
+      - name: Seal Harbor
+        run: |
+          args=""; for s in $SEEDS; do args="$args --seed $s"; done
+          python3 camo/contrib/camo/tools/seal_harbor.py --out out/harbor.json --state out/harbor-state.json $args
+      - name: Seal Vault (daily at 06 UTC, or when started by hand)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$(date -u +%H)" = "06" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ ! -f out/vault.json ]; then
+            python3 camo/contrib/camo/tools/seal_vault.py --out out/vault.json
+          fi
+      - name: Publish reports
+        run: |
+          cd out
+          git config user.name "Seals (Harbor, Vault)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add harbor.json harbor-state.json vault.json 2>/dev/null || git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Seals: harbor $(jq -r .status harbor.json), vault $(jq -r .status vault.json 2>/dev/null || echo -)"
+          git push -q origin HEAD:seals
