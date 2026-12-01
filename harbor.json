@@ -1,8 +1,8 @@
 {
  "feed": "camo-seal-harbor/1",
  "status": "OK",
- "updated": 1796085705,
- "updated_utc": "2026-12-01T00:41:45Z",
+ "updated": 1796089306,
+ "updated_utc": "2026-12-01T01:41:46Z",
  "problems": [],
  "checks": [
   {
@@ -18,7 +18,7 @@
   {
    "level": "OK",
    "check": "certificate",
-   "message": "HTTPS certificate valid for 71 more days"
+   "message": "HTTPS certificate valid for 70 more days"
   },
   {
    "level": "OK",
