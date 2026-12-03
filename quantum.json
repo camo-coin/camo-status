@@ -1,0 +1,17 @@
+{
+ "feed": "camo-seal-quantum/1",
+ "status": "OK",
+ "updated": 1796314416,
+ "updated_utc": "2026-12-03T16:13:36Z",
+ "watched": 200,
+ "unspent": 120,
+ "moved_today": [],
+ "problems": [],
+ "checks": [
+  {
+   "level": "OK",
+   "check": "canary",
+   "message": "baseline: 120 of 200 watched early Bitcoin coins are unspent"
+  }
+ ]
+}
