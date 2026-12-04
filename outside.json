@@ -1,0 +1,16 @@
+{
+ "feed": "camo-seal-outside/1",
+ "status": "OK",
+ "updated": 1796393824,
+ "updated_utc": "2026-12-04T14:17:04Z",
+ "window_days": 7,
+ "repos": [
+  "camo",
+  "ghillie",
+  "ghillie-mobile",
+  "camo-website"
+ ],
+ "items": [],
+ "flagged": 0,
+ "errors": []
+}
