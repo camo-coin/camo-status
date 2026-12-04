@@ -1,6 +1,7 @@
 # The Seals' outside checks (report only; nothing here changes servers, code or the website).
 #   Seal Harbor  hourly: camocoin.org DNS / certificate / pages, seed nodes reachable  -> seals branch: harbor.json
 #   Seal Vault   daily (23 h after its last report): release key, download links, signed release files              -> seals branch: vault.json
+#   Outside      daily: issues/PRs by others on the public repos (for Seal Code)                                   -> seals branch: outside.json
 #   Seal Quantum daily (23 h after its last report): Bitcoin's earliest coins as a quantum canary                     -> seals branch: quantum.json
 # Scripts: contrib/camo/tools/seal_harbor.py, seal_vault.py and seal_quantum.py in the camo repository (main).
 # Seal Command reads these reports with the seed feeds (seed1.json, seed2.json on main).
@@ -70,13 +71,22 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $(( $(date +%s) - qlast )) -gt 82800 ]; then
             python3 camo/contrib/camo/tools/seal_quantum.py --out out/quantum.json --state out/quantum-state.json
           fi
+      - name: Outside issues/PRs for Seal Code (daily, or when started by hand)
+        if: steps.due.outputs.run == 'yes'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          olast=$(jq -r '.updated // 0' out/outside.json 2>/dev/null || echo 0)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $(( $(date +%s) - olast )) -gt 82800 ]; then
+            python3 camo/contrib/camo/tools/seal_outside.py --out out/outside.json
+          fi
       - name: Publish reports
         if: steps.due.outputs.run == 'yes'
         run: |
           cd out
           git config user.name "Seals (Harbor, Vault, Quantum)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add harbor.json harbor-state.json vault.json quantum.json quantum-state.json 2>/dev/null || git add -A
+          git add harbor.json harbor-state.json vault.json quantum.json quantum-state.json outside.json 2>/dev/null || git add -A
           git diff --cached --quiet && exit 0
           git commit -q -m "Seals: harbor $(jq -r .status harbor.json), vault $(jq -r .status vault.json 2>/dev/null || echo -), quantum $(jq -r .status quantum.json 2>/dev/null || echo -)"
           git push -q origin HEAD:seals
