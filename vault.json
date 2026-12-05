@@ -1,9 +1,15 @@
 {
  "feed": "camo-seal-vault/1",
- "status": "OK",
- "updated": 1796393750,
- "updated_utc": "2026-12-04T14:15:50Z",
- "problems": [],
+ "status": "WARN",
+ "updated": 1796478161,
+ "updated_utc": "2026-12-05T13:42:41Z",
+ "problems": [
+  {
+   "level": "WARN",
+   "check": "release",
+   "message": "camo v1.0.0: SHA256SUMS.slhdsa is not in the signed hash list"
+  }
+ ],
  "checks": [
   {
    "level": "OK",
@@ -11,9 +17,9 @@
    "message": "published release key is 5F1A 8350 C748 BC43 AD19 2472 AF13 7B28 E11A 0857"
   },
   {
-   "level": "OK",
+   "level": "WARN",
    "check": "release",
-   "message": "camo: no release published yet"
+   "message": "camo v1.0.0: SHA256SUMS.slhdsa is not in the signed hash list"
   },
   {
    "level": "OK",
