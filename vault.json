@@ -1,15 +1,9 @@
 {
  "feed": "camo-seal-vault/1",
- "status": "WARN",
- "updated": 1796478161,
- "updated_utc": "2026-12-05T13:42:41Z",
- "problems": [
-  {
-   "level": "WARN",
-   "check": "release",
-   "message": "camo v1.0.0: SHA256SUMS.slhdsa is not in the signed hash list"
-  }
- ],
+ "status": "OK",
+ "updated": 1796562234,
+ "updated_utc": "2026-12-06T13:03:54Z",
+ "problems": [],
  "checks": [
   {
    "level": "OK",
@@ -17,14 +11,14 @@
    "message": "published release key is 5F1A 8350 C748 BC43 AD19 2472 AF13 7B28 E11A 0857"
   },
   {
-   "level": "WARN",
+   "level": "OK",
    "check": "release",
-   "message": "camo v1.0.0: SHA256SUMS.slhdsa is not in the signed hash list"
+   "message": "camo v1.0.1: signature good, 9 file(s) match"
   },
   {
    "level": "OK",
    "check": "release",
-   "message": "ghillie: no release published yet"
+   "message": "ghillie v0.9.0: signature good, 4 file(s) match"
   }
  ]
 }
