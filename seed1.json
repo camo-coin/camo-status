@@ -3,10 +3,10 @@
  "network": "stagenet",
  "seed": "seed1",
  "status": "OK",
- "updated": 1796555162,
- "updated_utc": "2026-12-06T11:06:02Z",
+ "updated": 1796556970,
+ "updated_utc": "2026-12-06T11:36:10Z",
  "until": null,
  "reasons": [],
- "height": 33496,
+ "height": 33524,
  "advice": "normal"
 }
