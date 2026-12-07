@@ -2,11 +2,13 @@
  "feed": "camo-seal-watch/1",
  "network": "stagenet",
  "seed": "seed2",
- "status": "OK",
- "updated": 1796662258,
- "updated_utc": "2026-12-07T16:50:58Z",
- "until": null,
- "reasons": [],
- "height": 35225,
- "advice": "normal"
+ "status": "CAUTION",
+ "updated": 1796663218,
+ "updated_utc": "2026-12-07T17:06:58Z",
+ "until": 1796665018,
+ "reasons": [
+  "block burst: 11 blocks arrived in 2m00s (about 2 expected; chance by luck below 1 in 10,000): a miner may have released hidden blocks (selfish mining) or a large miner just arrived; watch for reorgs and hold large deposits a little longer"
+ ],
+ "height": 35257,
+ "advice": "wait for extra confirmations (30+) before crediting deposits"
 }
