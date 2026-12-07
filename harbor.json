@@ -1,15 +1,9 @@
 {
  "feed": "camo-seal-harbor/1",
- "status": "WARN",
- "updated": 1796683549,
- "updated_utc": "2026-12-07T22:45:49Z",
- "problems": [
-  {
-   "level": "WARN",
-   "check": "seeds",
-   "message": "seed node not reachable: 34.171.218.2:39740"
-  }
- ],
+ "status": "OK",
+ "updated": 1796687138,
+ "updated_utc": "2026-12-07T23:45:38Z",
+ "problems": [],
  "checks": [
   {
    "level": "OK",
@@ -27,9 +21,9 @@
    "message": "HTTPS certificate valid for 64 more days"
   },
   {
-   "level": "WARN",
+   "level": "OK",
    "check": "seeds",
-   "message": "seed node not reachable: 34.171.218.2:39740"
+   "message": "seed nodes reachable (2)"
   }
  ]
 }
