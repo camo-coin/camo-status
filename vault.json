@@ -1,8 +1,8 @@
 {
  "feed": "camo-seal-vault/1",
  "status": "OK",
- "updated": 1796562234,
- "updated_utc": "2026-12-06T13:03:54Z",
+ "updated": 1796646847,
+ "updated_utc": "2026-12-07T12:34:07Z",
  "problems": [],
  "checks": [
   {
@@ -18,7 +18,7 @@
   {
    "level": "OK",
    "check": "release",
-   "message": "ghillie v0.9.0: signature good, 4 file(s) match"
+   "message": "ghillie v0.9.1: signature good, 4 file(s) match"
   }
  ]
 }
