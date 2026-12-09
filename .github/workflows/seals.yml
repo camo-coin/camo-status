@@ -31,7 +31,7 @@ jobs:
       - name: Seal scripts (camo repository, main)
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          repository: thedifference7717-sys/camo
+          repository: camo-coin/camo
           ref: main
           path: camo
           sparse-checkout: contrib/camo/tools

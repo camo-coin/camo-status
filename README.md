@@ -1,7 +1,7 @@
 # CAMO network status (Seal Watch feed)
 
 Live status of the CAMO network from the Seals, CAMO's watch team. Each seed node runs Seal Watch
-(`camo_health.py` in [the CAMO repository](https://github.com/thedifference7717-sys/camo/tree/main/contrib/camo/tools))
+(`camo_health.py` in [the CAMO repository](https://github.com/camo-coin/camo/tree/main/contrib/camo/tools))
 and publishes its view here as one small JSON file. Seed nodes can write to this repository only.
 
 People: see **https://camocoin.org/status.html**.
@@ -16,8 +16,8 @@ People: see **https://camocoin.org/status.html**.
 Raw URLs to poll (every few minutes):
 
 ```
-https://raw.githubusercontent.com/thedifference7717-sys/camo-status/main/seed1.json
-https://raw.githubusercontent.com/thedifference7717-sys/camo-status/main/seed2.json
+https://raw.githubusercontent.com/camo-coin/camo-status/main/seed1.json
+https://raw.githubusercontent.com/camo-coin/camo-status/main/seed2.json
 ```
 
 ## Format
