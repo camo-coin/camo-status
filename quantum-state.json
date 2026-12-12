@@ -120,13 +120,8 @@
   "fd6953adbacc06f9465fea4812ba82ddfcfb1a0254f4e63619f54cf2d60db0f4",
   "ff2fecc4c36854112c9481cadbfda5524320012b41725200f2dd3ef8e72bf4c7"
  ],
- "events": [
-  {
-   "time": 1796393750,
-   "txid": "7519b5a1489fb2491768adf972f2ecbd06bf0decf811842f5409f06a98acf99a"
-  }
- ],
- "updated": 1796985271,
+ "events": [],
+ "updated": 1797069022,
  "watch": [
   {
    "height": 1,
