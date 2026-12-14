@@ -1,12 +1,13 @@
 {
  "feed": "camo-seal-watch/1",
- "network": "stagenet",
+ "network": "mainnet",
  "seed": "seed1",
  "status": "OK",
- "updated": 1797258388,
- "updated_utc": "2026-12-14T14:26:28Z",
+ "updated": 1797260248,
+ "updated_utc": "2026-12-14T14:57:28Z",
  "until": null,
  "reasons": [],
- "height": null,
+ "height": 1,
+ "supply": null,
  "advice": "normal"
 }
