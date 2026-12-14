@@ -2,14 +2,12 @@
  "feed": "camo-seal-watch/1",
  "network": "mainnet",
  "seed": "seed2",
- "status": "HOLD",
- "updated": 1797259318,
- "updated_utc": "2026-12-14T14:41:58Z",
- "until": 1797266518,
- "reasons": [
-  "DRILL: a test of the Seals' alarm and HOLD flag, not a real problem"
- ],
+ "status": "OK",
+ "updated": 1797259439,
+ "updated_utc": "2026-12-14T14:43:59Z",
+ "until": null,
+ "reasons": [],
  "height": 1,
  "supply": null,
- "advice": "do not credit CAMO deposits until this clears"
+ "advice": "normal"
 }
