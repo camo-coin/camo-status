@@ -3,13 +3,13 @@
  "network": "mainnet",
  "seed": "seed2",
  "status": "CAUTION",
- "updated": 1797359384,
- "updated_utc": "2026-12-15T18:29:44Z",
- "until": 1797361184,
+ "updated": 1797359504,
+ "updated_utc": "2026-12-15T18:31:44Z",
+ "until": 1797361304,
  "reasons": [
   "ip-172-31-0-50: competing chain 11 blocks long"
  ],
- "height": 19,
- "supply": "640,306.280884498030",
+ "height": 20,
+ "supply": "640,323.262426887732",
  "advice": "wait for extra confirmations (30+) before crediting deposits"
 }
