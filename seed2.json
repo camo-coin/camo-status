@@ -3,9 +3,9 @@
  "network": "mainnet",
  "seed": "seed2",
  "status": "CAUTION",
- "updated": 1797359264,
- "updated_utc": "2026-12-15T18:27:44Z",
- "until": 1797361064,
+ "updated": 1797359384,
+ "updated_utc": "2026-12-15T18:29:44Z",
+ "until": 1797361184,
  "reasons": [
   "ip-172-31-0-50: competing chain 11 blocks long"
  ],
