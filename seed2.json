@@ -3,9 +3,9 @@
  "network": "mainnet",
  "seed": "seed2",
  "status": "HOLD",
- "updated": 1797357979,
- "updated_utc": "2026-12-15T18:06:19Z",
- "until": 1797365179,
+ "updated": 1797358099,
+ "updated_utc": "2026-12-15T18:08:19Z",
+ "until": 1797365299,
  "reasons": [
   "ip-172-31-0-50: competing chain 11 blocks long"
  ],
