@@ -3,13 +3,13 @@
  "network": "mainnet",
  "seed": "seed1",
  "status": "HOLD",
- "updated": 1797358590,
- "updated_utc": "2026-12-15T18:16:30Z",
- "until": 1797365790,
+ "updated": 1797358846,
+ "updated_utc": "2026-12-15T18:20:46Z",
+ "until": 1797366046,
  "reasons": [
   "camo-seed-1: competing chain 11 blocks long"
  ],
- "height": 9,
- "supply": "640,136.464569880262",
+ "height": 13,
+ "supply": "640,204.391290066873",
  "advice": "do not credit CAMO deposits until this clears"
 }
