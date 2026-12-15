@@ -3,9 +3,9 @@
  "network": "mainnet",
  "seed": "seed1",
  "status": "HOLD",
- "updated": 1797358350,
- "updated_utc": "2026-12-15T18:12:30Z",
- "until": 1797365550,
+ "updated": 1797358470,
+ "updated_utc": "2026-12-15T18:14:30Z",
+ "until": 1797365670,
  "reasons": [
   "camo-seed-1: competing chain 11 blocks long"
  ],
