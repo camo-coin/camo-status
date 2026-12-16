@@ -2,22 +2,24 @@
 
 Live status of the CAMO network from the Seals, CAMO's watch team. Each seed node runs Seal Watch
 (`camo_health.py` in [the CAMO repository](https://github.com/camo-coin/camo/tree/main/contrib/camo/tools))
-and publishes its view here as one small JSON file. Seed nodes can write to this repository only.
+and publishes its view as one small JSON file, each seed in **its own repository** with its own deploy key, so one
+seed can never change the other's feed or this repository. (Until December 16, 2026 both files lived here; they were
+removed from here when the seeds moved.)
 
 People: see **https://camocoin.org/status.html**.
 
 ## Files
 
-| File | Seed |
-| --- | --- |
-| `seed1.json` | seed 1 |
-| `seed2.json` | seed 2 |
+| Repository | File | Seed |
+| --- | --- | --- |
+| [camo-status-seed1](https://github.com/camo-coin/camo-status-seed1) | `seed1.json` | seed 1 |
+| [camo-status-seed2](https://github.com/camo-coin/camo-status-seed2) | `seed2.json` | seed 2 |
 
 Raw URLs to poll (every few minutes):
 
 ```
-https://raw.githubusercontent.com/camo-coin/camo-status/main/seed1.json
-https://raw.githubusercontent.com/camo-coin/camo-status/main/seed2.json
+https://raw.githubusercontent.com/camo-coin/camo-status-seed1/main/seed1.json
+https://raw.githubusercontent.com/camo-coin/camo-status-seed2/main/seed2.json
 ```
 
 ## Format
@@ -48,7 +50,8 @@ Watch findings in plain words; a possible double-spend names both transaction ID
 credited the replaced one.
 
 A file is pushed when its status changes and at least every 30 minutes otherwise. **If `updated` is more than
-45 minutes old, treat that seed as not reporting** (require extra confirmations).
+45 minutes old, treat that seed as not reporting** (require extra confirmations). Ignore a file whose `updated` is
+more than 5 minutes in the future, whose `network` is not `mainnet`, or whose `seed` does not match its file.
 
 Suggested rule: if either seed says `HOLD`, pause deposits; if either says `CAUTION` or neither is fresh, require
 extra confirmations. The feed is an early warning, not a replacement for running your own CAMO node.

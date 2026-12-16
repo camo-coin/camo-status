@@ -4,16 +4,12 @@
 #   Outside      daily: issues/PRs by others on the public repos (for Seal Code)                                   -> seals branch: outside.json
 #   Seal Quantum daily (23 h after its last report): Bitcoin's earliest coins as a quantum canary                     -> seals branch: quantum.json
 # Scripts: contrib/camo/tools/seal_harbor.py, seal_vault.py and seal_quantum.py in the camo repository (main).
-# Seal Command reads these reports with the seed feeds (seed1.json, seed2.json on main).
+# Seal Command reads these reports with the seed feeds (camo-status-seed1/seed1.json, camo-status-seed2/seed2.json:
+# one repository per seed since Dec 16, 2026, so the seeds' keys cannot touch this repository or this workflow).
 name: Seals (Harbor, Vault, Quantum)
 on:
   schedule:
     - cron: '23 * * * *'
-  # Backup clock: GitHub's schedule can lag or skip runs, and the seeds push their feeds every 30 minutes anyway.
-  # Runs started this way skip themselves if Seal Harbor reported less than 50 minutes ago.
-  push:
-    branches: [main]
-    paths: ['seed1.json', 'seed2.json']
   workflow_dispatch:
 permissions:
   contents: write
