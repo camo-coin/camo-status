@@ -1,24 +1,40 @@
 {
  "feed": "camo-seal-vault/1",
- "status": "OK",
- "updated": 1797772815,
- "updated_utc": "2026-12-20T13:20:15Z",
- "problems": [],
+ "status": "CRIT",
+ "updated": 1797776375,
+ "updated_utc": "2026-12-20T14:19:35Z",
+ "problems": [
+  {
+   "level": "WARN",
+   "check": "key",
+   "message": "could not read the release key from the site (HTTP Error 503: Service Unavailable)"
+  },
+  {
+   "level": "CRIT",
+   "check": "release",
+   "message": "camo v1.0.1: SHA256SUMS.asc is NOT signed by CAMO's release key"
+  },
+  {
+   "level": "CRIT",
+   "check": "release",
+   "message": "ghillie v0.9.2: SHA256SUMS.asc is NOT signed by CAMO's release key"
+  }
+ ],
  "checks": [
   {
-   "level": "OK",
+   "level": "WARN",
    "check": "key",
-   "message": "published release key is 5F1A 8350 C748 BC43 AD19 2472 AF13 7B28 E11A 0857"
+   "message": "could not read the release key from the site (HTTP Error 503: Service Unavailable)"
   },
   {
-   "level": "OK",
+   "level": "CRIT",
    "check": "release",
-   "message": "camo v1.0.1: signature good, 9 file(s) match"
+   "message": "camo v1.0.1: SHA256SUMS.asc is NOT signed by CAMO's release key"
   },
   {
-   "level": "OK",
+   "level": "CRIT",
    "check": "release",
-   "message": "ghillie v0.9.2: signature good, 4 file(s) match"
+   "message": "ghillie v0.9.2: SHA256SUMS.asc is NOT signed by CAMO's release key"
   }
  ]
 }
