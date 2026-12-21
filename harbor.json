@@ -1,9 +1,15 @@
 {
  "feed": "camo-seal-harbor/1",
- "status": "OK",
- "updated": 1797873247,
- "updated_utc": "2026-12-21T17:14:07Z",
- "problems": [],
+ "status": "WARN",
+ "updated": 1797876801,
+ "updated_utc": "2026-12-21T18:13:21Z",
+ "problems": [
+  {
+   "level": "WARN",
+   "check": "page",
+   "message": "https://camocoin.org/status.html does not load properly (HTTP Error 503: Service Unavailable)"
+  }
+ ],
  "checks": [
   {
    "level": "OK",
@@ -19,6 +25,11 @@
    "level": "OK",
    "check": "certificate",
    "message": "HTTPS certificate valid for 50 more days"
+  },
+  {
+   "level": "WARN",
+   "check": "page",
+   "message": "https://camocoin.org/status.html does not load properly (HTTP Error 503: Service Unavailable)"
   },
   {
    "level": "OK",
