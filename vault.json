@@ -1,8 +1,8 @@
 {
  "feed": "camo-seal-vault/1",
  "status": "OK",
- "updated": 1797977654,
- "updated_utc": "2026-12-22T22:14:14Z",
+ "updated": 1797981214,
+ "updated_utc": "2026-12-22T23:13:34Z",
  "problems": [],
  "checks": [
   {
@@ -13,7 +13,7 @@
   {
    "level": "OK",
    "check": "release",
-   "message": "camo v1.0.1: signature good, 9 file(s) match"
+   "message": "camo v1.0.2: signature good, 9 file(s) match"
   },
   {
    "level": "OK",
