@@ -73,6 +73,8 @@ jobs:
         run: python3 self/tools/seal_forge.py --out out/forge.json
       - name: Seal Vault (daily, or when started by hand)
         if: steps.due.outputs.run == 'yes'
+        continue-on-error: true   # a hanging check must not hold back the other reports (Dec 28: Quantum hung 80 min)
+        timeout-minutes: 10
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -82,6 +84,8 @@ jobs:
           fi
       - name: Seal Quantum (daily, or when started by hand)
         if: steps.due.outputs.run == 'yes'
+        continue-on-error: true   # a hanging check must not hold back the other reports (Dec 28: Quantum hung 80 min)
+        timeout-minutes: 10
         run: |
           qlast=$(jq -r '.updated // 0' out/quantum.json 2>/dev/null || echo 0)
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $(( $(date +%s) - qlast )) -gt 82800 ]; then
@@ -89,6 +93,8 @@ jobs:
           fi
       - name: Outside issues/PRs for Seal Code (daily, or when started by hand)
         if: steps.due.outputs.run == 'yes'
+        continue-on-error: true   # a hanging check must not hold back the other reports (Dec 28: Quantum hung 80 min)
+        timeout-minutes: 10
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
