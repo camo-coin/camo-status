@@ -1,12 +1,14 @@
 # The Seals' outside checks (report only; nothing here changes servers, code or the website).
 #   Seal Harbor  hourly: camocoin.org DNS / certificate / pages, seed nodes reachable  -> seals branch: harbor.json
+#   Seal Forge   hourly: how many of the last day's blocks each listed pool found                                 -> seals branch: forge.json
 #   Seal Vault   daily (23 h after its last report): release key, download links, signed release files              -> seals branch: vault.json
 #   Outside      daily: issues/PRs by others on the public repos (for Seal Code)                                   -> seals branch: outside.json
 #   Seal Quantum daily (23 h after its last report): Bitcoin's earliest coins as a quantum canary                     -> seals branch: quantum.json
-# Scripts: contrib/camo/tools/seal_harbor.py, seal_vault.py and seal_quantum.py in the camo repository (main).
+# Scripts: contrib/camo/tools/seal_harbor.py, seal_vault.py and seal_quantum.py in the camo repository (main); seal_forge.py
+# is in tools/ here.
 # Seal Command reads these reports with the seed feeds (camo-status-seed1/seed1.json, camo-status-seed2/seed2.json:
 # one repository per seed since Dec 16, 2026, so the seeds' keys cannot touch this repository or this workflow).
-name: Seals (Harbor, Vault, Quantum)
+name: Seals (Harbor, Forge, Vault, Quantum)
 on:
   # GitHub runs this hourly schedule only once or twice a day for this repository (checked Dec 16, 2026), so each run
   # starts the next one itself about an hour later (step "Next run"). The schedule stays as a backup that restarts
@@ -38,6 +40,13 @@ jobs:
           path: camo
           sparse-checkout: contrib/camo/tools
           persist-credentials: false
+      - name: Seal Forge script (this repository, main)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          path: self
+          sparse-checkout: tools
+          persist-credentials: false
       - name: Reports (seals branch)
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -57,6 +66,11 @@ jobs:
         run: |
           args=""; for s in $SEEDS; do args="$args --seed $s"; done
           python3 camo/contrib/camo/tools/seal_harbor.py --out out/harbor.json --state out/harbor-state.json $args
+      - name: Seal Forge
+        if: steps.due.outputs.run == 'yes'
+        continue-on-error: true   # a pool's odd page must never stop the other Seals; an old forge.json shows it
+        timeout-minutes: 5
+        run: python3 self/tools/seal_forge.py --out out/forge.json
       - name: Seal Vault (daily, or when started by hand)
         if: steps.due.outputs.run == 'yes'
         env:
@@ -88,9 +102,9 @@ jobs:
           cd out
           git config user.name "Seals (Harbor, Vault, Quantum)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add harbor.json harbor-state.json vault.json quantum.json quantum-state.json outside.json 2>/dev/null || git add -A
+          git add harbor.json harbor-state.json forge.json vault.json quantum.json quantum-state.json outside.json 2>/dev/null || git add -A
           git diff --cached --quiet && exit 0
-          git commit -q -m "Seals: harbor $(jq -r .status harbor.json), vault $(jq -r .status vault.json 2>/dev/null || echo -), quantum $(jq -r .status quantum.json 2>/dev/null || echo -)"
+          git commit -q -m "Seals: harbor $(jq -r .status harbor.json), forge $(jq -r .status forge.json 2>/dev/null || echo -), vault $(jq -r .status vault.json 2>/dev/null || echo -), quantum $(jq -r .status quantum.json 2>/dev/null || echo -)"
           git push -q origin HEAD:seals
       - name: Next run (about an hour after this one started)
         if: always()
