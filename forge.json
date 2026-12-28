@@ -1,8 +1,8 @@
 {
  "feed": "camo-seal-forge/1",
  "status": "WARN",
- "updated": 1798485036,
- "updated_utc": "2026-12-28T19:10:36Z",
+ "updated": 1798488589,
+ "updated_utc": "2026-12-28T20:09:49Z",
  "problems": [
   {
    "level": "WARN",
@@ -24,7 +24,7 @@
   {
    "level": "OK",
    "check": "share",
-   "message": "Rellik found 5% of the last 958 blocks"
+   "message": "Rellik found 5% of the last 991 blocks"
   },
   {
    "level": "OK",
