@@ -1,20 +1,20 @@
 {
  "feed": "camo-seal-forge/1",
  "status": "WARN",
- "updated": 1798499242,
- "updated_utc": "2026-12-28T23:07:22Z",
+ "updated": 1798502810,
+ "updated_utc": "2026-12-29T00:06:50Z",
  "problems": [
   {
    "level": "WARN",
    "check": "share",
-   "message": "MineBTQ found 50% of the last 1440 blocks: getting too big, ask miners to spread out"
+   "message": "MineBTQ found 49% of the last 1440 blocks: getting too big, ask miners to spread out"
   }
  ],
  "checks": [
   {
    "level": "WARN",
    "check": "share",
-   "message": "MineBTQ found 50% of the last 1440 blocks: getting too big, ask miners to spread out"
+   "message": "MineBTQ found 49% of the last 1440 blocks: getting too big, ask miners to spread out"
   },
   {
    "level": "OK",
@@ -24,7 +24,7 @@
   {
    "level": "OK",
    "check": "share",
-   "message": "Rellik found 5% of the last 980 blocks"
+   "message": "Rellik found 5% of the last 1003 blocks"
   },
   {
    "level": "OK",
