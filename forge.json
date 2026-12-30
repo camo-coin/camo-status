@@ -1,8 +1,8 @@
 {
  "feed": "camo-seal-forge/1",
  "status": "CRIT",
- "updated": 1798606820,
- "updated_utc": "2026-12-30T05:00:20Z",
+ "updated": 1798610372,
+ "updated_utc": "2026-12-30T05:59:32Z",
  "problems": [
   {
    "level": "CRIT",
@@ -19,12 +19,12 @@
   {
    "level": "OK",
    "check": "share",
-   "message": "Kobold Pool found 6% of the last 1440 blocks"
+   "message": "Kobold Pool found 5% of the last 1440 blocks"
   },
   {
    "level": "OK",
    "check": "share",
-   "message": "Rellik found 5% of the last 937 blocks"
+   "message": "Rellik found 6% of the last 855 blocks"
   },
   {
    "level": "OK",
