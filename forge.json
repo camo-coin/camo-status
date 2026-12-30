@@ -1,20 +1,20 @@
 {
  "feed": "camo-seal-forge/1",
  "status": "CRIT",
- "updated": 1798589051,
- "updated_utc": "2026-12-30T00:04:11Z",
+ "updated": 1798592606,
+ "updated_utc": "2026-12-30T01:03:26Z",
  "problems": [
   {
    "level": "CRIT",
    "check": "share",
-   "message": "MineBTQ found 63% of the last 1440 blocks: more than half, so it could reverse payments. Ask miners to move, wait for more confirmations"
+   "message": "MineBTQ found 64% of the last 1440 blocks: more than half, so it could reverse payments. Ask miners to move, wait for more confirmations"
   }
  ],
  "checks": [
   {
    "level": "CRIT",
    "check": "share",
-   "message": "MineBTQ found 63% of the last 1440 blocks: more than half, so it could reverse payments. Ask miners to move, wait for more confirmations"
+   "message": "MineBTQ found 64% of the last 1440 blocks: more than half, so it could reverse payments. Ask miners to move, wait for more confirmations"
   },
   {
    "level": "OK",
@@ -24,7 +24,7 @@
   {
    "level": "OK",
    "check": "share",
-   "message": "Rellik found 5% of the last 887 blocks"
+   "message": "Rellik found 5% of the last 926 blocks"
   },
   {
    "level": "OK",
