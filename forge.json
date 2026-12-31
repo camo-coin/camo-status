@@ -1,35 +1,29 @@
 {
  "feed": "camo-seal-forge/1",
- "status": "WARN",
- "updated": 1798713500,
- "updated_utc": "2026-12-31T10:38:20Z",
- "problems": [
-  {
-   "level": "WARN",
-   "check": "unreadable",
-   "message": "Kobold Pool: could not read its block list (HTTPError)"
-  }
- ],
+ "status": "OK",
+ "updated": 1798717049,
+ "updated_utc": "2026-12-31T11:37:29Z",
+ "problems": [],
  "checks": [
   {
-   "level": "WARN",
-   "check": "unreadable",
-   "message": "Kobold Pool: could not read its block list (HTTPError)"
+   "level": "OK",
+   "check": "share",
+   "message": "MineBTQ found 25% of the last 1440 blocks"
   },
   {
    "level": "OK",
    "check": "share",
-   "message": "MineBTQ found 28% of the last 1440 blocks"
+   "message": "Kobold Pool found 7% of the last 1440 blocks"
   },
   {
    "level": "OK",
    "check": "share",
-   "message": "Rellik found 4% of the last 1365 blocks"
+   "message": "Rellik found 4% of the last 1410 blocks"
   },
   {
    "level": "OK",
    "check": "others",
-   "message": "solo miners, P2Pool and other pools: about 68%"
+   "message": "solo miners, P2Pool and other pools: about 64%"
   }
  ]
 }
