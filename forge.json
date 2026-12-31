@@ -1,35 +1,35 @@
 {
  "feed": "camo-seal-forge/1",
- "status": "CRIT",
- "updated": 1798674397,
- "updated_utc": "2026-12-30T23:46:37Z",
+ "status": "WARN",
+ "updated": 1798677955,
+ "updated_utc": "2026-12-31T00:45:55Z",
  "problems": [
   {
-   "level": "CRIT",
+   "level": "WARN",
    "check": "share",
-   "message": "MineBTQ found 52% of the last 1440 blocks: more than half, so it could reverse payments. Ask miners to move, wait for more confirmations"
+   "message": "MineBTQ found 50% of the last 1440 blocks: getting too big, ask miners to spread out"
   }
  ],
  "checks": [
   {
-   "level": "CRIT",
+   "level": "WARN",
    "check": "share",
-   "message": "MineBTQ found 52% of the last 1440 blocks: more than half, so it could reverse payments. Ask miners to move, wait for more confirmations"
+   "message": "MineBTQ found 50% of the last 1440 blocks: getting too big, ask miners to spread out"
   },
   {
    "level": "OK",
    "check": "share",
-   "message": "Kobold Pool found 3% of the last 1440 blocks"
+   "message": "Kobold Pool found 4% of the last 1440 blocks"
   },
   {
    "level": "OK",
    "check": "share",
-   "message": "Rellik found 5% of the last 1073 blocks"
+   "message": "Rellik found 5% of the last 1084 blocks"
   },
   {
    "level": "OK",
    "check": "others",
-   "message": "solo miners, P2Pool and other pools: about 40%"
+   "message": "solo miners, P2Pool and other pools: about 42%"
   }
  ]
 }
