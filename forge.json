@@ -1,8 +1,8 @@
 {
  "feed": "camo-seal-forge/1",
  "status": "OK",
- "updated": 1798809383,
- "updated_utc": "2027-01-01T13:16:23Z",
+ "updated": 1798812932,
+ "updated_utc": "2027-01-01T14:15:32Z",
  "problems": [],
  "checks": [
   {
@@ -18,12 +18,12 @@
   {
    "level": "OK",
    "check": "share",
-   "message": "Rellik found 2% of the last 1424 blocks"
+   "message": "Rellik found 1% of the last 1431 blocks"
   },
   {
    "level": "OK",
    "check": "others",
-   "message": "solo miners, P2Pool and other pools: about 69%"
+   "message": "solo miners, P2Pool and other pools: about 68%"
   }
  ]
 }
