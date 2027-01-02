@@ -1,8 +1,8 @@
 {
  "feed": "camo-seal-forge/1",
  "status": "OK",
- "updated": 1798851985,
- "updated_utc": "2027-01-02T01:06:25Z",
+ "updated": 1798855534,
+ "updated_utc": "2027-01-02T02:05:34Z",
  "problems": [],
  "checks": [
   {
@@ -13,7 +13,7 @@
   {
    "level": "OK",
    "check": "share",
-   "message": "Kobold Pool found 38% of the last 1440 blocks"
+   "message": "Kobold Pool found 37% of the last 1440 blocks"
   },
   {
    "level": "OK",
@@ -23,7 +23,7 @@
   {
    "level": "OK",
    "check": "others",
-   "message": "solo miners, P2Pool and other pools: about 62%"
+   "message": "solo miners, P2Pool and other pools: about 63%"
   }
  ]
 }
