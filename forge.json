@@ -1,9 +1,15 @@
 {
  "feed": "camo-seal-forge/1",
- "status": "OK",
- "updated": 1798862632,
- "updated_utc": "2027-01-02T04:03:52Z",
- "problems": [],
+ "status": "WARN",
+ "updated": 1798866180,
+ "updated_utc": "2027-01-02T05:03:00Z",
+ "problems": [
+  {
+   "level": "WARN",
+   "check": "share",
+   "message": "Kobold Pool found 40% of the last 1440 blocks: getting too big, ask miners to spread out"
+  }
+ ],
  "checks": [
   {
    "level": "OK",
@@ -11,9 +17,9 @@
    "message": "MineBTQ found 0% of the last 1440 blocks"
   },
   {
-   "level": "OK",
+   "level": "WARN",
    "check": "share",
-   "message": "Kobold Pool found 39% of the last 1440 blocks"
+   "message": "Kobold Pool found 40% of the last 1440 blocks: getting too big, ask miners to spread out"
   },
   {
    "level": "OK",
@@ -23,7 +29,7 @@
   {
    "level": "OK",
    "check": "others",
-   "message": "solo miners, P2Pool and other pools: about 61%"
+   "message": "solo miners, P2Pool and other pools: about 60%"
   }
  ]
 }
