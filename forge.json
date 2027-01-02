@@ -1,13 +1,13 @@
 {
  "feed": "camo-seal-forge/1",
  "status": "CRIT",
- "updated": 1798894572,
- "updated_utc": "2027-01-02T12:56:12Z",
+ "updated": 1798898133,
+ "updated_utc": "2027-01-02T13:55:33Z",
  "problems": [
   {
    "level": "CRIT",
    "check": "share",
-   "message": "Kobold Pool found 52% of the last 1440 blocks: more than half, so it could reverse payments. Ask miners to move, wait for more confirmations"
+   "message": "Kobold Pool found 53% of the last 1440 blocks: more than half, so it could reverse payments. Ask miners to move, wait for more confirmations"
   }
  ],
  "checks": [
@@ -19,7 +19,7 @@
   {
    "level": "CRIT",
    "check": "share",
-   "message": "Kobold Pool found 52% of the last 1440 blocks: more than half, so it could reverse payments. Ask miners to move, wait for more confirmations"
+   "message": "Kobold Pool found 53% of the last 1440 blocks: more than half, so it could reverse payments. Ask miners to move, wait for more confirmations"
   },
   {
    "level": "OK",
@@ -29,7 +29,7 @@
   {
    "level": "OK",
    "check": "others",
-   "message": "solo miners, P2Pool and other pools: about 48%"
+   "message": "solo miners, P2Pool and other pools: about 47%"
   }
  ]
 }
